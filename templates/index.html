@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" class="invitation-closed">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,10 +9,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=3) }}">
+    <script src="{{ url_for('static', filename='js/script.js', v=3) }}" defer></script>
   </head>
-  <body>
+  <body class="invitation-closed">
     <main class="invitation">
       <section class="cover" id="cover" aria-labelledby="cover-title">
         <div class="cover__ornament cover__ornament--top" aria-hidden="true">❧</div>
@@ -65,7 +65,7 @@
           <button class="button button--gold cover__button" id="open-invitation" type="button">
             <span aria-hidden="true">✦</span> Buka Undangan
           </button>
-          <p class="cover__hint">Gulir untuk melihat cerita kami</p>
+          <p class="cover__hint">Sentuh untuk membuka cerita kami</p>
         </div>
         <div class="cover__ornament cover__ornament--bottom" aria-hidden="true">❧</div>
       </section>
@@ -157,5 +157,11 @@
         </section>
       </div>
     </main>
+    <audio id="background-music" src="{{ url_for('static', filename='audio/wedding-music.mp3') }}" loop preload="none"></audio>
+    <button class="music-toggle" id="music-toggle" type="button" aria-label="Putar musik" aria-pressed="false" hidden>
+      <span aria-hidden="true">♫</span>
+      <span id="music-toggle-label">Putar musik</span>
+    </button>
+    <p class="visually-hidden" id="music-status" role="status" aria-live="polite"></p>
   </body>
 </html>

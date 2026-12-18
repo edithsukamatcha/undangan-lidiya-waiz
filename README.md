@@ -10,6 +10,7 @@ Website undangan Flask untuk Lidiya dan Waiz. Detail penerima undangan dapat dii
 │   └── index.py          # Aplikasi Flask dan endpoint RSVP serverless
 ├── data/                 # Database SQLite lokal (dibuat otomatis)
 ├── static/
+│   ├── audio/wedding-music.mp3 # Musik latar
 │   ├── css/style.css
 │   └── js/script.js
 ├── templates/
@@ -63,6 +64,8 @@ Website undangan Flask untuk Lidiya dan Waiz. Detail penerima undangan dapat dii
 6. Uji URL deployment, halaman undangan, form RSVP, dan ucapan setelah submit. Periksa deployment logs bila koneksi database gagal.
 
 Vercel tidak menyediakan filesystem persisten untuk SQLite; karena itu RSVP di production memerlukan `DATABASE_URL`. Tabel `rsvps` dibuat otomatis saat endpoint RSVP pertama kali diakses. Ganti nama, tanggal, alamat acara, dan tautan Maps di `templates/index.html`; samakan tanggal acara di `static/js/script.js` agar hitung mundur sesuai.
+
+Musik latar berada di `static/audio/wedding-music.mp3` dan mulai diputar saat tamu menekan **Buka Undangan**. Browser membatasi pemutaran audio otomatis sebelum ada interaksi pengguna.
 
 ## Menyimpan proyek ke GitHub
 

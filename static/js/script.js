@@ -1,9 +1,16 @@
 const eventDate = null;
+const cover = document.getElementById("cover");
 const openButton = document.getElementById("open-invitation");
 const guestName = document.getElementById("guest-name");
 const rsvpForm = document.getElementById("rsvp-form");
 const formMessage = document.getElementById("form-message");
 const wishesList = document.getElementById("wishes-list");
+const backgroundMusic = document.getElementById("background-music");
+const musicToggle = document.getElementById("music-toggle");
+const musicToggleLabel = document.getElementById("music-toggle-label");
+const musicStatus = document.getElementById("music-status");
+
+window.scrollTo(0, 0);
 
 function getGuestName() {
   const params = new URLSearchParams(window.location.search);
@@ -39,6 +46,24 @@ function formatDate(value) {
     month: "short",
     year: "numeric",
   }).format(date);
+}
+
+function updateMusicButton(isPlaying) {
+  musicToggle.setAttribute("aria-pressed", String(isPlaying));
+  musicToggle.setAttribute("aria-label", isPlaying ? "Matikan musik" : "Putar musik");
+  musicToggleLabel.textContent = isPlaying ? "Musik aktif" : "Putar musik";
+}
+
+async function playMusic() {
+  musicToggle.hidden = false;
+  musicStatus.textContent = "";
+  try {
+    await backgroundMusic.play();
+    updateMusicButton(true);
+  } catch {
+    updateMusicButton(false);
+    musicStatus.textContent = "Musik tidak dapat diputar. Tekan tombol Putar musik untuk mencoba lagi.";
+  }
 }
 
 function renderWishes(items) {
@@ -102,7 +127,31 @@ window.setInterval(updateCountdown, 1000);
 loadWishes();
 
 openButton.addEventListener("click", () => {
-  document.getElementById("invitation-body").scrollIntoView({ behavior: "smooth" });
+  if (openButton.disabled) return;
+  openButton.disabled = true;
+  document.body.classList.add("invitation-opening");
+  playMusic();
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.setTimeout(() => {
+    cover.hidden = true;
+    document.body.classList.remove("invitation-closed");
+    document.documentElement.classList.remove("invitation-closed");
+  }, reducedMotion ? 0 : 900);
+});
+
+musicToggle.addEventListener("click", () => {
+  if (backgroundMusic.paused) {
+    playMusic();
+  } else {
+    backgroundMusic.pause();
+    updateMusicButton(false);
+  }
+});
+
+backgroundMusic.addEventListener("error", () => {
+  updateMusicButton(false);
+  musicStatus.textContent = "File musik tidak dapat dimuat.";
 });
 
 rsvpForm.addEventListener("submit", async (event) => {

@@ -50,6 +50,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
     linear-gradient(160deg, #51242b, #32181f 72%);
 }
 
+.cover[hidden] { display: none; }
+
 .cover::before, .cover::after {
   position: absolute;
   width: 260px;
@@ -130,6 +132,69 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .button--outline:hover { color: white; background: var(--maroon); }
 
 .invitation__body { background: var(--cream); }
+
+html.invitation-closed,
+.invitation-closed { height: 100%; overflow: hidden; }
+.invitation-closed .cover {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 50%;
+  width: min(100%, 520px);
+  min-height: 100svh;
+  transform: translateX(-50%);
+  transition: transform .9s cubic-bezier(.2, .75, .25, 1), opacity .75s ease, filter .9s ease;
+}
+.invitation-closed .invitation__body {
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(.94);
+}
+.invitation-opening .cover {
+  transform: translateX(-50%) scale(1.18);
+  opacity: 0;
+  filter: blur(7px);
+  pointer-events: none;
+}
+.invitation-opening .invitation__body {
+  visibility: visible;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity .85s ease, transform .9s cubic-bezier(.2, .75, .25, 1);
+}
+
+.music-toggle {
+  position: fixed;
+  z-index: 20;
+  right: max(16px, calc((100vw - 520px) / 2 + 16px));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 15px;
+  border: 1px solid #bd9656;
+  border-radius: 999px;
+  color: #351b1f;
+  background: linear-gradient(135deg, #e0c58f, #bd9656);
+  box-shadow: 0 4px 16px #1f101c35;
+  font-size: .68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.music-toggle[hidden] { display: none; }
+.music-toggle:active { transform: scale(.97); }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
 .section-pad { padding: 58px 30px; text-align: center; }
 .intro { padding-top: 57px; padding-bottom: 48px; }
 .intro .eyebrow { color: var(--maroon-soft); font-size: .58rem; letter-spacing: .1em; }
@@ -215,5 +280,5 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: .01ms !important; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
