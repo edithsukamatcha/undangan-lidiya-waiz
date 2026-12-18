@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#451c24">
+    <meta name="description" content="Undangan pernikahan Lidiya dan Waiz. Dengan penuh syukur, kami mengundang Anda untuk hadir.">
+    <title>Lidiya &amp; Waiz — Undangan Pernikahan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+  </head>
+  <body>
+    <main class="invitation">
+      <section class="cover" id="cover" aria-labelledby="cover-title">
+        <div class="cover__ornament cover__ornament--top" aria-hidden="true">❧</div>
+        <div class="cover__content">
+          <p class="eyebrow cover__eyebrow">The Wedding of</p>
+          <div class="cover__frame">
+            <div class="temple-art" aria-hidden="true">
+              <svg viewBox="0 0 360 270" role="presentation">
+                <defs>
+                  <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stop-color="#f8e6c6"/>
+                    <stop offset="1" stop-color="#c88e62"/>
+                  </linearGradient>
+                  <linearGradient id="stone" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#6c3e35"/>
+                    <stop offset="1" stop-color="#321c24"/>
+                  </linearGradient>
+                </defs>
+                <rect width="360" height="270" fill="url(#sky)"/>
+                <circle cx="276" cy="58" r="26" fill="#fff2d6" opacity=".8"/>
+                <path d="M0 192 Q68 163 132 190 T260 181 T360 187 V270 H0Z" fill="#b87953" opacity=".62"/>
+                <path d="M32 228h296v42H32z" fill="#45282b"/>
+                <path d="M58 218h244v12H58zm22-18h200v18H80zm28-17h144v17H108zm19-17h106v17H127z" fill="url(#stone)"/>
+                <path d="M133 152l47-49 47 49h-17l-30-31-30 31z" fill="#59342e"/>
+                <path d="M150 151v54m60-54v54m-31-39v39" stroke="#d4a47b" stroke-width="5" opacity=".7"/>
+                <path d="M180 94l-9-19 9-28 9 28z" fill="#57332e"/>
+                <path d="M0 222h360" stroke="#e0b48a" stroke-width="3"/>
+                <g fill="#4a2829" opacity=".9">
+                  <path d="M0 205q12-25 24 0v26H0zm18-5q12-25 24 0v31H18zm299 4q12-25 24 0v27h-24zm19-8q12-25 24 0v35h-24z"/>
+                  <path d="M12 186q-13-25-3-31 13 14 9 30m8 10q5-27 21-26-3 19-17 32" fill="#64704b"/>
+                  <path d="M348 185q-14-26-3-31 13 14 9 30m-7 12q5-27 21-26-3 19-17 32" fill="#64704b"/>
+                </g>
+              </svg>
+            </div>
+            <div class="cover__veil"></div>
+            <div class="cover__frame-inner">
+              <svg class="gunungan" viewBox="0 0 100 130" aria-hidden="true">
+                <path d="M50 4C43 29 18 35 13 64c-4 23 10 43 37 61 27-18 41-38 37-61C82 35 57 29 50 4Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M50 20c-4 20-20 27-22 46-2 17 8 30 22 42 14-12 24-25 22-42-2-19-18-26-22-46Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M50 30v75M33 59c11 4 23 4 34 0M30 74c13 5 27 5 40 0M35 88c10 3 20 3 30 0M40 101c7 2 13 2 20 0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="50" cy="48" r="4" fill="currentColor"/>
+              </svg>
+              <p class="cover__small">Kepada Yth.</p>
+              <h1 class="cover__guest" id="guest-name">Tamu Undangan</h1>
+              <p class="cover__invitation">Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di hari bahagia kami.</p>
+              <p class="cover__names" id="cover-title">Lidiya <span>&amp;</span> Waiz</p>
+              <p class="cover__date">Tanggal menyusul</p>
+            </div>
+          </div>
+          <button class="button button--gold cover__button" id="open-invitation" type="button">
+            <span aria-hidden="true">✦</span> Buka Undangan
+          </button>
+          <p class="cover__hint">Gulir untuk melihat cerita kami</p>
+        </div>
+        <div class="cover__ornament cover__ornament--bottom" aria-hidden="true">❧</div>
+      </section>
+
+      <div class="invitation__body" id="invitation-body">
+        <section class="intro section-pad">
+          <p class="eyebrow">Assalamu’alaikum warahmatullahi wabarakatuh</p>
+          <div class="divider" aria-hidden="true"><span>❋</span></div>
+          <p class="intro__copy">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+          <div class="couple">
+            <article class="person">
+              <div class="person__portrait person__portrait--ayu" aria-hidden="true"><span>L</span></div>
+              <h2>Lidiya</h2>
+              <p>Putri dari<br>Nama orang tua akan diinformasikan</p>
+            </article>
+            <span class="couple__amp" aria-hidden="true">&amp;</span>
+            <article class="person">
+              <div class="person__portrait person__portrait--bagas" aria-hidden="true"><span>W</span></div>
+              <h2>Waiz</h2>
+              <p>Putra dari<br>Nama orang tua akan diinformasikan</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="countdown-section section-pad">
+          <p class="eyebrow">Menuju Hari Bahagia</p>
+          <h2 class="section-title">Dengan penuh syukur</h2>
+          <div class="countdown" id="countdown" aria-label="Hitung mundur menuju acara">
+            <div><strong id="days">--</strong><span>Hari</span></div>
+            <div><strong id="hours">--</strong><span>Jam</span></div>
+            <div><strong id="minutes">--</strong><span>Menit</span></div>
+            <div><strong id="seconds">--</strong><span>Detik</span></div>
+          </div>
+          <p class="countdown-section__date">Tanggal acara akan diinformasikan</p>
+        </section>
+
+        <section class="events section-pad">
+          <p class="eyebrow">Dengan memohon rahmat-Nya</p>
+          <h2 class="section-title">Rangkaian Acara</h2>
+          <div class="event-card">
+            <span class="event-card__flower" aria-hidden="true">✿</span>
+            <h3>Akad Nikah</h3>
+            <p class="event-card__date">Tanggal dan waktu akan diinformasikan</p>
+            <p class="event-card__place">Lokasi akan diinformasikan</p>
+          </div>
+          <div class="event-card event-card--reception">
+            <span class="event-card__flower" aria-hidden="true">❀</span>
+            <h3>Resepsi</h3>
+            <p class="event-card__date">Tanggal dan waktu akan diinformasikan</p>
+            <p class="event-card__place">Lokasi akan diinformasikan</p>
+          </div>
+          <p class="location-note">Tautan Google Maps akan ditambahkan setelah lokasi ditentukan.</p>
+        </section>
+
+        <section class="rsvp-section section-pad">
+          <p class="eyebrow">Kehadiran &amp; Doa</p>
+          <h2 class="section-title">Sampaikan Ucapan</h2>
+          <p class="rsvp-section__intro">Kehadiran dan doa restu Anda merupakan kebahagiaan bagi kami.</p>
+          <form id="rsvp-form" class="rsvp-form">
+            <label for="rsvp-name">Nama</label>
+            <input id="rsvp-name" name="name" type="text" maxlength="80" placeholder="Nama Anda" required autocomplete="name">
+            <label for="attendance">Konfirmasi kehadiran</label>
+            <select id="attendance" name="attendance" required>
+              <option value="" selected disabled>Pilih konfirmasi</option>
+              <option value="hadir">Insyaallah hadir</option>
+              <option value="tidak_hadir">Mohon maaf, belum dapat hadir</option>
+            </select>
+            <label for="wishes">Ucapan &amp; doa</label>
+            <textarea id="wishes" name="wishes" rows="4" maxlength="500" placeholder="Tuliskan doa terbaik untuk kami..." required></textarea>
+            <button class="button button--gold button--submit" type="submit">Kirim Ucapan</button>
+            <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          </form>
+          <div class="wishes">
+            <h3>Ucapan dari keluarga &amp; sahabat</h3>
+            <div class="wishes__list" id="wishes-list" aria-live="polite">
+              <p class="wishes__empty">Memuat ucapan...</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="closing section-pad">
+          <div class="divider" aria-hidden="true"><span>❋</span></div>
+          <p class="closing__verse">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri...”</p>
+          <p class="closing__source">QS. Ar-Rum: 21</p>
+          <p class="closing__thanks">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+          <p class="eyebrow">Wassalamu’alaikum warahmatullahi wabarakatuh</p>
+          <p class="closing__names">Lidiya &amp; Waiz</p>
+          <p class="footer-note">Dibuat dengan penuh cinta</p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
